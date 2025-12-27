@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage</title>
+    <script>
+        // Apply theme immediately to prevent flash
+        if(localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="global-loader">
+        <div class="spinner"></div>
+        <p style="margin-top:10px; font-weight: 500;">Processing...</p>
+    </div>
+
+    {% if session.user_id %}
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            Edu<span>Manage</span>
+        </div>
+
+        <ul class="nav-links">
+            <a href="{{ url_for('profile') }}" class="nav-item {{ 'active' if request.endpoint == 'profile' }}">
+                <i class="fas fa-user-circle"></i> <span>Profile</span>
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="nav-item {{ 'active' if request.endpoint == 'dashboard' }}">
+                <i class="fas fa-columns"></i> <span>Dashboard</span>
+            </a>
+        </ul>
+
+        <div class="sidebar-footer">
+            <button class="theme-switch" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i> <span>Theme</span>
+            </button>
+            <a href="{{ url_for('logout') }}" class="nav-item mt-10" style="color:var(--danger);">
+                <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+            </a>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="main-content {{ 'no-sidebar' if not session.user_id else '' }}">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

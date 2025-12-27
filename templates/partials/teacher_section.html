@@ -1,0 +1,85 @@
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <h3>Student Submissions</h3>
+
+    <div style="display: flex; gap: 10px;">
+        <a href="{{ url_for('download_all_zip') }}" class="btn-primary" style="background-color: #e67e22; text-decoration: none;">
+            <i class="fas fa-file-archive"></i> Download All (.zip)
+        </a>
+
+        <a href="{{ url_for('export_grades') }}" class="btn-primary" style="background-color: #27ae60; text-decoration: none;">
+            <i class="fas fa-file-excel"></i> Excel Report
+        </a>
+    </div>
+</div>
+
+<form action="{{ url_for('dashboard') }}" method="GET" style="margin-bottom: 20px; display: flex; gap: 10px;">
+    <input type="text" name="search" placeholder="Search student name or project title..." class="form-control" style="flex-grow: 1; margin-bottom: 0;">
+    <button type="submit" class="btn-primary">Search</button>
+    {% if request.args.get('search') %}
+        <a href="{{ url_for('dashboard') }}" class="btn-small" style="background:#7f8c8d; line-height:35px; padding:0 15px; text-decoration:none; color:white; display:flex; align-items:center;">Reset</a>
+    {% endif %}
+</form>
+
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th style="width: 50px;">Img</th>
+            <th>Student</th>
+            <th>Title</th>
+            <th>File</th>
+            <th>Grade</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for project in data.all_projects %}
+        <tr>
+            <td>
+                {% if project.profile_pic %}
+                    <img src="{{ url_for('static', filename='profiles/' + project.profile_pic) }}" class="table-img-thumb">
+                {% else %}
+                    <div class="table-img-placeholder">{{ project.full_name[0] }}</div>
+                {% endif %}
+            </td>
+
+            <td>{{ project.full_name }}</td>
+            <td>{{ project.title }}</td>
+            <td>
+                <a href="{{ url_for('static', filename='uploads/' + project.file_path) }}" target="_blank" class="btn-small" style="background:#3498db; text-decoration: none; color: white;">
+                    <i class="fas fa-eye"></i> View
+                </a>
+            </td>
+
+            <td>
+                <span class="badge" style="background: {% if project.grade %}#2ecc71{% elif project.status == 'rejected' %}#e74c3c{% else %}#f1c40f{% endif %};">
+                    {{ project.grade if project.grade else project.status | title }}
+                </span>
+            </td>
+
+            <td>
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <form action="{{ url_for('update_grade') }}" method="POST" style="display:flex; align-items: center; gap: 5px; background: #f9f9f9; padding: 5px; border-radius: 5px; border: 1px solid #eee;">
+                        <input type="hidden" name="project_id" value="{{ project.id }}">
+                        <input type="text" name="remarks" placeholder="Feedback..." style="width: 100px; padding: 5px; border: 1px solid #ddd; border-radius: 3px; font-size: 0.8em;">
+                        <select name="grade" style="padding: 5px; border-radius: 4px; border: 1px solid #ddd; width: 45px;">
+                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                        </select>
+                        <button type="submit" class="btn-small" style="background:#2ecc71; border:none; color:white; cursor:pointer;" title="Approve">✓</button>
+                    </form>
+
+                    <form action="{{ url_for('reject_project', project_id=project.id) }}" method="POST" style="display:flex; align-items: center; gap: 5px;">
+                        <input type="text" name="rejection_reason" placeholder="Reject Reason..." required style="width: 100px; padding: 5px; border: 1px solid #ffcccc; border-radius: 3px; font-size: 0.8em;">
+                        <button type="submit" class="btn-small" style="background:#e74c3c; border:none; color:white; cursor:pointer;" title="Reject" onclick="return confirm('Reject this project?');">✕</button>
+                    </form>
+
+                    <a href="{{ url_for('export_grades', student_id=project.student_id) }}" class="btn-small" style="background:#3498db; text-align:center; color: white; text-decoration: none; font-size: 0.8em; padding: 3px;">
+                        <i class="fas fa-download"></i> Data
+                    </a>
+                </div>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" style="text-align:center; color: gray;">No submissions found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>

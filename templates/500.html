@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Server Error</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <div class="error-box" style="text-align: center;">
+        <h1 style="color: var(--warning); font-size: 4rem; margin: 0;">500</h1>
+        <h3>Internal Server Error</h3>
+        <p>Something went wrong on our end. Please try again later.</p>
+        <a href="/" class="btn-primary">Go Home</a>
+    </div>
+</body>
+</html>

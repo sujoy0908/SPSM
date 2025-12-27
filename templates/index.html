@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="landing-centered-container">
+
+    <div class="landing-text slide-in-up">
+        <h1>Welcome to <span class="highlight">EduManage</span></h1>
+        <p>The ultimate platform for seamless project collaboration.</p>
+
+        <div style="margin-top: 25px; display: inline-flex; gap: 15px; justify-content: center;">
+            <span class="feature-badge secure"><i class="fas fa-check-circle"></i> Secure</span>
+            <span class="feature-badge fast"><i class="fas fa-bolt"></i> Fast</span>
+        </div>
+    </div>
+
+    <div class="login-card slide-in-up" style="animation-delay: 0.2s;">
+        {% if session.user_id %}
+            <div style="text-align: center;">
+                <div class="avatar-circle pulse-anim">
+                    {% if session.profile_pic %}
+                        <img src="{{ url_for('static', filename='profiles/' + session.profile_pic) }}">
+                    {% else %}
+                        <i class="fas fa-user"></i>
+                    {% endif %}
+                </div>
+                <h2>Hello, {{ session.name }}!</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">You are currently logged in.</p>
+                <a href="{{ url_for('dashboard') }}" class="btn-primary full-width">Go to Dashboard <i class="fas fa-arrow-right"></i></a>
+            </div>
+        {% else %}
+            <h2 style="margin-bottom: 10px; font-size: 1.8rem; text-align: center;">Login</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px; text-align: center;">Enter your credentials to access your account.</p>
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+
+                <div style="text-align: right; margin-bottom: 15px; margin-top: -10px;">
+                    <a href="{{ url_for('forgot_password') }}" style="color: var(--text-muted); font-size: 0.85rem; text-decoration: none; transition: 0.3s;">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary full-width" style="padding: 14px;">Sign In</button>
+            </form>
+
+            <div style="margin-top: 25px; font-size: 0.9rem; text-align: center; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                <p style="color: var(--text-muted); margin-bottom: 10px;">Don't have an account?</p>
+                <a href="{{ url_for('register') }}" style="color: var(--primary); font-weight: 600; text-decoration: none; border: 2px solid var(--primary); padding: 8px 20px; border-radius: 8px; display: inline-block; transition: all 0.2s;">Create an Account</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

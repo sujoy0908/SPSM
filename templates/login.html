@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-content landing-layout">
+    <div class="login-wrapper">
+
+        <div class="login-card slide-in-up">
+
+            <div class="login-header">
+                <div class="icon-circle pulse-anim">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h1>EduManage</h1>
+                <p>
+                    {% if mode == 'register' %} Create your account
+                    {% elif mode == 'forgot' %} Password Recovery
+                    {% else %} Welcome Back {% endif %}
+                </p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="mb-15">
+                    {% for category, message in messages %}
+                        <div class="alert badge {{ category }}" style="text-align:center; display:block; width: 100%; padding: 10px;">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% if mode != 'forgot' %}
+            <form action="{{ url_for('register' if mode == 'register' else 'login') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+                {% if mode == 'register' %}
+                <div class="input-group modern-input">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+                {% endif %}
+
+                <div class="input-group modern-input">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-group modern-input">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+
+                {% if mode == 'register' %}
+                <div class="input-group modern-input">
+                    <i class="fas fa-user-tag"></i>
+                    <select name="role">
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                {% endif %}
+
+                {% if mode == 'login' %}
+                <div class="forgot-link">
+                    <a href="{{ url_for('forgot_password') }}">Forgot Password?</a>
+                </div>
+                {% endif %}
+
+                <button type="submit" class="btn-primary full-width glow-btn">
+                    {{ 'Sign Up' if mode == 'register' else 'Sign In' }}
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>
+                    {{ 'Already have an account?' if mode == 'register' else "Don't have an account?" }}
+                    <a href="{{ url_for('login') if mode == 'register' else url_for('register') }}">
+                        {{ 'Login' if mode == 'register' else 'Create Account' }}
+                    </a>
+                </p>
+            </div>
+
+            {% else %}
+            <form action="{{ url_for('forgot_password') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                <div class="input-group modern-input">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <button type="submit" class="btn-primary full-width glow-btn">Send Reset Link</button>
+            </form>
+            <div class="login-footer">
+                <a href="{{ url_for('login') }}">Back to Login</a>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

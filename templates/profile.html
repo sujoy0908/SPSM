@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-center align-center" style="min-height:80vh;">
+    <div class="login-card slide-in-up" style="background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color);">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="mb-20">
+                {% for category, message in messages %}
+                    <div class="alert badge {{ category }}" style="padding:15px; font-size:0.9rem; display:block; text-align:center;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="text-center mb-20">
+            <div class="profile-img-container pulse-anim" style="width:100px; height:100px; margin:0 auto; border-radius:50%; overflow:hidden; border:3px solid var(--primary);">
+                {% if user.profile_pic %}
+                    <img src="{{ url_for('static', filename='profiles/' + user.profile_pic) }}" style="width:100%; height:100%; object-fit:cover;">
+                {% else %}
+                    <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:var(--bg-input); font-size:2rem; color:var(--text-muted);">
+                        <i class="fas fa-user"></i>
+                    </div>
+                {% endif %}
+            </div>
+            <h2 class="mt-10">{{ user.full_name }}</h2>
+            <span class="badge info">{{ user.role | upper }}</span>
+        </div>
+
+        <form action="{{ url_for('profile') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+            <label class="mb-5" style="font-size:0.9rem; font-weight:600; display:block;">Email</label>
+            <div class="input-group" style="opacity:0.7;">
+                <input type="email" value="{{ user.email }}" readonly style="padding:10px; width:100%; border:none;">
+            </div>
+
+            <label class="mb-5 mt-10" style="font-size:0.9rem; font-weight:600; display:block;">Full Name</label>
+            <div class="input-group">
+                <input type="text" name="name" value="{{ user.full_name }}" required style="padding:10px; width:100%; border:none;">
+            </div>
+
+            <label class="mb-5 mt-10" style="font-size:0.9rem; font-weight:600; display:block;">Update Photo</label>
+            <div class="input-group">
+                <input type="file" name="profile_pic" style="padding:10px; width:100%; border:none;">
+            </div>
+
+            <label class="mb-5 mt-10" style="font-size:0.9rem; font-weight:600; display:block;">New Password</label>
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Leave blank to keep current" style="padding:10px; width:100%; border:none;">
+            </div>
+
+            <button type="submit" class="btn-primary full-width mt-20">Update Profile</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

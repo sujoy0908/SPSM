@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-center align-center" style="min-height: 80vh;">
+    <div class="card slide-in-up" style="max-width: 500px; width:100%;">
+        <h2 style="color: var(--primary); text-align: center; margin-bottom: 20px;">Upload Project</h2>
+
+        <form action="{{ url_for('upload_project') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+            <label style="font-weight: 600; margin-bottom: 5px; display:block;">Project Title</label>
+            <div class="input-group">
+                <input type="text" name="title" placeholder="e.g. AI Chatbot" required style="width:100%; padding:10px; border:none;">
+            </div>
+
+            <label style="font-weight: 600; margin-bottom: 5px; display:block; margin-top:10px;">Description</label>
+            <div class="input-group">
+                <textarea name="description" placeholder="Brief summary..." rows="4" style="width:100%; border:none; outline:none; background:transparent; padding:10px;" required></textarea>
+            </div>
+
+            <label style="font-weight: 600; margin-bottom: 5px; display:block; margin-top:10px;">Project File (PDF, Zip, Doc)</label>
+            <div class="input-group">
+                <input type="file" name="file" required style="padding: 10px; width:100%;">
+            </div>
+
+            <button type="submit" class="btn-primary full-width mt-20">Submit Project</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="{{ url_for('dashboard') }}" style="color: var(--text-muted); text-decoration: none;">Cancel</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
